@@ -5,9 +5,6 @@
 		<service name="RM"/>
 		<service name="CPU"/>
 		<service name="LOG"/>
-		<service name="IO_MEM"/>
-		<service name="IO_PORT"/>
-		<service name="IRQ"/>
 		<service name="Timer"/>
 		<service name="Platform"/>
 	</parent-provides>
@@ -89,14 +86,14 @@
 		<resource name="RAM" quantum="10M" />
 		<provides><service name="Block" /></provides>
 		<config>
-			<policy label_prefix="vfs_block" device="1" writeable="yes" />
+			<policy label_prefix="logging_fs" device="1" writeable="yes" />
 		</config>
 		<route>
 			<any-service> <parent/> </any-service>
 		</route>
 	</start>
 
-	<start name="vfs_block" caps="300">
+	<start name="logging_fs" caps="300">
 		<binary name="vfs"/>
 		<resource name="RAM" quantum="32M"/>
 		<provides> <service name="File_system"/> </provides>
@@ -121,7 +118,7 @@
 			<libc stdout="/dev/log"/>
 		</config>
 		<route>
-			<service name="File_system"> <child name="vfs_block"/> </service>
+			<service name="File_system"> <child name="logging_fs"/> </service>
 			<any-service> <parent/> </any-service>
 		</route>
 	</start>
@@ -178,7 +175,7 @@
 				<child name="vfs_nic"/>
 			</service>
 			<service name="File_system" label="block">
-				<child name="vfs_block"/>
+				<child name="logging_fs"/>
 			</service>
 			<any-service> <parent/> </any-service>
 		</route>
