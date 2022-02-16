@@ -6,10 +6,10 @@
 # a Genode log that is stored in a 'log' file on the AHCI device while
 # http://localhost:8081 will display a small webpage for testing.
 #
-# You can execute this run script by calling:
-#
-# ! make KERNEL=nova BOARD=pc SCULPT=boot2java LOG=core run/boot2java
-#
+
+# Sculpt env variables
+set ::env(SCULPT) boot2java
+set ::env(LOG)    core
 
 set lynx [installed_command lynx]
 
