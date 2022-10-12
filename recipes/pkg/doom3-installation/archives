@@ -15,7 +15,9 @@ _/src/rom_filter
 _/src/sdl2
 _/src/stdcxx
 _/src/vfs
+_/src/vfs_gpu
 _/src/vfs_lxip
+_/src/vfs_oss
 _/src/zlib
 _/pkg/drivers_interactive-linux
 
