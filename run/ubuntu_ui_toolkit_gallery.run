@@ -13,8 +13,10 @@ import_from_depot [depot_user]/src/qt5_component \
 # Generate config
 #
 
+build { app/top app/ubuntu-ui-toolkit-launcher  core init timer }
+
 append config {
-<config>
+<config verbose="yes">
 	<parent-provides>}
 append config [qt5_parent_provides]
 append config {
@@ -27,9 +29,15 @@ append config {
 append config [qt5_start_nodes]
 
 append config {
+	<start name="top">
+		<resource name="RAM" quantum="8M"/>
+		<resource name="CPU" quantum="1"/>
+		<config period_ms="5000"/>
+	</start>
+
 	<start name="ubuntu-ui-toolkit-launcher" caps="1000">
 		<resource name="RAM" quantum="200M"/>
-		<config>
+		<config ld_verbose="yes">
 			<vfs>
 				<dir name="dev">
 					<log/>
@@ -72,7 +80,39 @@ install_config $config
 #
 
 append boot_modules [qt5_boot_modules]
-
+append boot_modules { top
+core init hw_timer_drv
+libc.lib.so libm.lib.so mesa.lib.so stdcxx.lib.so
+ld.lib.so
+ubuntu-ui-toolkit-launcher
+libQt5Core.lib.so        
+libQt5Gui.lib.so         
+libQt5Network.lib.so     
+libQt5PrintSupport.lib.so
+libQt5Qml.lib.so         
+libQt5QmlModels.lib.so   
+libQt5QmlWorkerScript.lib.so
+libQt5Quick.lib.so         
+libQt5QuickParticles.lib.so
+libQt5QuickShapes.lib.so   
+libQt5QuickTest.lib.so     
+libQt5QuickWidgets.lib.so  
+libQt5Sql.lib.so           
+libQt5Svg.lib.so           
+libQt5Test.lib.so          
+libQt5Widgets.lib.so       
+libQt5Xml.lib.so
+libqtquick2plugin.lib.so          
+libUbuntuComponentsLabs.lib.so    
+libUbuntuComponents.lib.so        
+libUbuntuComponentsStyles.lib.so  
+libUbuntuGestures.lib.so          
+libUbuntuMetrics.lib.so           
+libUbuntuPerformanceMetrics.lib.so
+libUbuntuToolkit.lib.so           
+libwindowplugin.lib.so            
+libworkerscriptplugin.lib.so      
+}
 build_boot_image $boot_modules
 
 run_genode_until forever
