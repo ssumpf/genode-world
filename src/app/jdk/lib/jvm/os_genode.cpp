@@ -4333,7 +4333,8 @@ class Genode::Vm_region_map
 		Env               &_env;
 		Rm_connection      _rm_connection { _env };
 		Region_map_client  _rm { _rm_connection.create(VM_SIZE) };
-		addr_t       const _base { _env.rm().attach(_rm.dataspace()) };
+		addr_t       const _base {
+			_env.rm().attach(_rm.dataspace(), 0, 0, false, nullptr, true, true) };
 		Allocator_avl      _range;
 
 	public:

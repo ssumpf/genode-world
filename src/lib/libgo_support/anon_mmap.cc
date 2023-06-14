@@ -120,7 +120,7 @@ class Genode::Vm_region_map
 					throw Region_map::Region_conflict();
 				}
 			} else
-				_base = _env.rm().attach(_rm.dataspace());
+				_base = _env.rm().attach(_rm.dataspace(), 0, 0, false, nullptr, true, true);
 		}
 
 		~Vm_region_map()
