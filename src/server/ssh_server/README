@@ -27,7 +27,7 @@ Examplary configuration that allows for terminal access:
 !       <log/> <rtc/>
 !       <inline name="random">012345678</inline>
 !     </dir>
-!     <dir name="socket"> <lxip dhcp="yes"/> </dir>
+!     <dir name="socket"> <lxip random_path="/dev/random" dhcp="yes"/> </dir>
 !     <dir name="etc"> <fs/> </dir>
 !   </vfs>
 !   <libc stdout="/dev/log" stderr="/dev/log" rtc="/dev/rtc" socket="/socket"/>
@@ -135,7 +135,7 @@ Following configuration shows how use component for sftp access:
 !       <log/> <rtc/>
 !       <inline name="random">012345678</inline>
 !     </dir>
-!     <dir name="socket"> <lxip dhcp="yes"/> </dir>
+!     <dir name="socket"> <lxip random_path="/dev/random" dhcp="yes"/> </dir>
 !     <dir name="etc"> <fs/> </dir>
 !     <dir name="sftp"> <ram/> </dir>
 !   </vfs>

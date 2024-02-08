@@ -128,7 +128,8 @@ listen_addresses:
 		<provides> <service name="File_system"/> </provides>
 		<config>
 			<vfs>
-				<dir name="socket"> <lxip dhcp="yes"/> </dir>
+				<inline name="random">0123456789012345678901234567890123456789</inline>
+				<dir name="socket"> <lxip random_path="/random" dhcp="yes"/> </dir>
 			</vfs>
 			<default-policy writeable="yes" root="/"/>
 		</config>

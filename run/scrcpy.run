@@ -77,6 +77,18 @@ proc socket_fs_plugin {} {
 	return lwip
 }
 
+
+proc socket_fs_args {} {
+	global use_lxip
+
+	if {[socket_fs_plugin] == "lxip"} {
+		return " random_path=\"/dev/random\"" }
+	}
+
+	return ""
+}
+
+
 proc binary_nic_drv { } {
 	if {[have_board linux]}     { return "linux_nic_drv" }
 	if {[have_board pc]}        { return "pc_nic_drv" }
@@ -536,7 +548,7 @@ append config {
 					<inline name="rtc">2020-06-18 15:25</inline>
 					<inline name="random">01234567890123456789</inline>
 				</dir>
-				<dir name="socket"> <} [socket_fs_plugin] { dhcp="yes"/> </dir>
+				<dir name="socket"> <} [socket_fs_plugin] [socket_fs_args] { dhcp="yes"/> </dir>
 			</vfs>
 		</config>
 		<route>

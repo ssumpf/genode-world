@@ -182,8 +182,11 @@ install_config {
 		<resource name="RAM" quantum="32M"/>
 		<config>
 			<vfs>
-				<dir name="dev"> <log/> </dir>
-				<dir name="socket"> <lxip dhcp="yes"/> </dir>
+				<dir name="dev">
+					<log/>
+					<inline name="random">0123456789012345678901234567890123456789</inline>
+				</dir>
+				<dir name="socket"> <lxip random_path="/dev/random" dhcp="yes"/> </dir>
 			</vfs>
 			<libc stdout="/dev/log" socket="/socket"/>
 			<arg value="test-libc_getenv"/>

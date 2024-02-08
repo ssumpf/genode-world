@@ -54,7 +54,7 @@
 						<jitterentropy name="random"/>
 					</dir>
 					<dir name="socket">
-						<lxip ip_addr="10.0.1.2" netmask="255.255.255.0" gateway="10.0.1.1" nameserver="9.9.9.9"/>
+						<lxip random_path="/dev/random" ip_addr="10.0.1.2" netmask="255.255.255.0" gateway="10.0.1.1" nameserver="9.9.9.9"/>
 					</dir>
 <inline name="stubby.yaml">
 listen_addresses:

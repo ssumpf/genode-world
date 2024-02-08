@@ -67,7 +67,7 @@ install_config {
 					<jitterentropy name="random"/>
 					<jitterentropy name="urandom"/>
 				</dir>
-				<dir name="socket"> <lxip dhcp="yes"/> </dir>
+				<dir name="socket"> <lxip random_path="/dev/random" dhcp="yes"/> </dir>
 			</vfs>
 			<arg value="drill"/>
 			<arg value="-T"/>

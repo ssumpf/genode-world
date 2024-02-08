@@ -217,7 +217,8 @@ append config {
 				</dir>
 				<dir name="socket">
 					<} [socket_fs_plugin] {}
-append config { dhcp="yes"/>
+appaend_if $use_lxip config { random_path="/dev/random" }
+append config { dhcp="yes" />
 				</dir>
 }
 

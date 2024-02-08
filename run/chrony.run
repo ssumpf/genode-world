@@ -158,7 +158,7 @@ append config {
 					<null/>
 				</dir>
 				<dir name="socket">
-					<lxip dhcp="yes"/>
+					<lxip random_path="/dev/random" dhcp="yes"/>
 				</dir>
 				<dir name="pipe"> <pipe/> </dir>
 				<dir name="etc">

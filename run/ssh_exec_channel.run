@@ -158,7 +158,7 @@ install_config {
 						<rom name="ed25519_key"/>
 					</dir>
 				</dir>
-				<dir name="socket"> <lxip dhcp="yes"/> </dir>
+				<dir name="socket"> <lxip random_path="/dev/random" dhcp="yes"/> </dir>
 				<dir name="pipe"> <pipe/> </dir>
 			</vfs>
 		</config>

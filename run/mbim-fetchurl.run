@@ -9,9 +9,15 @@ proc ip_stack { } { return lxip }
 proc socket_fs_plugin { } {
 	set result "<[ip_stack]"
 	append result { dhcp="yes"}
+
+	if {[ip_stack] == "lxip"} {
+		append result { random_path="/dev/random"}
+	}
 	append result {/>}
 	return $result
 }
+
+create_boot_directory
 
 import_from_depot [depot_user]/src/[base_src] \
                   [depot_user]/pkg/test_usb_host_drv-[board] \
@@ -35,7 +41,6 @@ import_from_depot [depot_user]/src/[base_src] \
 
 build { app/mbimcli lib/libmbim }
 
-create_boot_directory
 
 install_config {
 <config>

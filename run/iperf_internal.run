@@ -85,9 +85,10 @@ set config {
 			<vfs>
 				<dir name="dev">
 					<log/> <inline name="rtc">2020-01-01 00:01</inline>
+					<inline name="random">0123456789012345678901234567890123456789</inline>
 				</dir>
 				<dir name="socket">
-					<lxip dhcp="yes"/>
+					<lxip random_path="/dev/random" dhcp="yes"/>
 				</dir>
 			</vfs>
 		</config>
@@ -131,9 +132,10 @@ set config {
 								<vfs>
 									<dir name="dev">
 										<log/> <inline name="rtc">2020-01-01 00:01</inline>
+										<inline name="random">0123456789012345678901234567890123456789</inline>
 									</dir>
 									<dir name="socket">
-										<lxip dhcp="yes"/>
+										<lxip random_path="/dev/random" dhcp="yes"/>
 									</dir>
 								</vfs>
 							</config>

@@ -153,8 +153,9 @@
 		</route>
 		<config>
 			<vfs>
+				<inline name="random">0123456789012345678901234567890123456789</inline>
 				<dir name="socket">
-					<lxip dhcp="yes" />
+					<lxip random_path="/random" dhcp="yes" />
 				</dir>
 			</vfs>
 			<default-policy root="/" writeable="yes" />

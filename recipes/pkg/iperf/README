@@ -23,9 +23,10 @@ assuming the server runs with IP 10.0.1.2.
 !   <vfs>
 !     <dir name="dev">
 !       <log/> <rtc/>
+!       <inline name="random">0123456789012345678901234567890123456789</inline>
 !     </dir>
 !     <dir name="socket">
-!       <lxip dhcp="yes"/>
+!       <lxip dhcp="yes" random_path="/dev/random"/>
 !     </dir>
 !   </vfs>
 ! </config>
